@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PayLenz – Beyond CTC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#f4f6fb;margin:0}
+header{background:#0b3c5d;color:#fff;padding:20px;text-align:center}
+section{background:#fff;margin:20px auto;padding:20px;max-width:900px;border-radius:8px}
+input,select,button{width:100%;padding:10px;margin:6px 0}
+button{background:#0b3c5d;color:white;border:none}
+.result{background:#eef3f8;padding:15px;margin-top:10px;border-radius:6px}
+.lock{color:red;font-weight:bold;text-align:center}
+footer{text-align:center;color:#555;padding:20px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>PayLenz</h1>
+<p>See What You Really Earn</p>
+</header>
+
+<section>
+<h2>Offer Comparison</h2>
+
+<h4>Offer 1</h4>
+<input id="ctc1" placeholder="CTC (₹)">
+<input id="esop1" placeholder="ESOP / Stocks (₹)">
+<select id="city1">
+<option value="1">Bangalore (High COL)</option>
+<option value="0.9">Hyderabad</option>
+<option value="0.8">Pune</option>
+<option value="0.7">Tier-2 City</option>
+</select>
+
+<h4>Offer 2</h4>
+<input id="ctc2" placeholder="CTC (₹)">
+<input id="esop2" placeholder="ESOP / Stocks (₹)">
+<select id="city2">
+<option value="1">Bangalore (High COL)</option>
+<option value="0.9">Hyderabad</option>
+<option value="0.8">Pune</option>
+<option value="0.7">Tier-2 City</option>
+</select>
+
+<button onclick="analyze()">Compare Offers</button>
+<div id="out" class="result"></div>
+</section>
+
+<section>
+<h2>Personalized Career Roadmap</h2>
+<select id="goal">
+<option value="">Select Goal</option>
+<option>FAANG Software Engineer</option>
+<option>Product Manager</option>
+<option>Higher Studies (MS/MBA)</option>
+<option>Startup Founder</option>
+</select>
+<button onclick="roadmap()">Generate Roadmap</button>
+<div id="road" class="result"></div>
+</section>
+
+<section>
+<h2>Free Trials</h2>
+<p>Used: <span id="trial">0</span> / 3</p>
+<div id="pay"></div>
+</section>
+
+<footer>
+<p>PayLenz is a web-based career intelligence website (MVP)</p>
+</footer>
+
+<script>
+let t=localStorage.getItem("paylenz")||0;
+document.getElementById("trial").innerText=t;
+
+function analyze(){
+t++;
+localStorage.setItem("paylenz",t);
+document.getElementById("trial").innerText=t;
+if(t>3){lock();return;}
+
+let c1=ctc1.value*0.7+Number(esop1.value);
+let c2=ctc2.value*0.7+Number(esop2.value);
+c1=c1*city1.value;
+c2=c2*city2.value;
+
+out.innerHTML=
+`Offer 1 In-hand (after tax + COL): ₹${Math.round(c1)}<br>
+ Offer 2 In-hand (after tax + COL): ₹${Math.round(c2)}<br><br>
+ <b>${c1>c2?"Offer 1 is better":"Offer 2 is better"}</b>`;
+}
+
+function roadmap(){
+road.innerHTML=
+goal.value?
+`Roadmap for ${goal.value}:<br>
+Skills → Projects → Internships → Resume → Target Companies → Offer Optimization`
+:"Select a goal";
+}
+
+function lock(){
+pay.innerHTML=
+`<div class="lock">
+Free trials over 🔒<br><br>
+Unlock full access for ₹199<br><br>
+<a href="upi://pay?pa=8867128204-2@ibl&pn=PayLenz&am=199&cu=INR">
+<button>Pay ₹199 via UPI</button></a></div>`;
+}
+</script>
+
+</body>
+</html>
